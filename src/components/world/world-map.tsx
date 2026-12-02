@@ -6,19 +6,30 @@ import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { useState, useRef, Suspense } from "react";
 import { LocationMarker } from "./location-marker";
+import { SceneErrorBoundary } from "./scene-error-boundary";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { LOCATIONS, getLocationById } from "@/data/locations";
 import type { Location } from "@/lib/types";
-
-const INITIAL_LOCATIONS: Location[] = [
-  { id: "cafe", name: "Café", description: "A warm café for conversations.", position: { x: -5, y: 0, z: -2 }, tags: ["food", "drink", "conversation"] },
-  { id: "home", name: "Home", description: "A cozy home with everyday objects.", position: { x: 5, y: 0, z: -2 }, tags: ["daily-life", "home"] },
-  { id: "school", name: "School", description: "A place of learning and discovery.", position: { x: 0, y: 0, z: 5 }, tags: ["education", "learning"] },
-  { id: "market", name: "Market", description: "A bustling market with goods from around the world.", position: { x: -8, y: 0, z: 4 }, tags: ["shopping", "food"] },
-  { id: "library", name: "Library", description: "A quiet place for reading and knowledge.", position: { x: 8, y: 0, z: 3 }, tags: ["reading", "knowledge"] },
-];
 
 export function WorldMap() {
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
   const [hoveredLocation, setHoveredLocation] = useState<string | null>(null);
+  const reducedMotion = useReducedMotion();
+  const activeLocation = selectedLocation ? getLocationById(selectedLocation) : undefined;
+
+  const mapFallback = (
+    <div className="w-full h-full flex items-center justify-center p-6 text-center bg-lingua-warm/30">
+      <div className="max-w-sm">
+        <p className="font-display font-bold text-lingua-deep mb-2">
+          3D World Map Unavailable
+        </p>
+        <p className="text-sm text-lingua-deep/80">
+          Your browser or device could not initialize WebGL. Select any location
+          from the Locations list to explore.
+        </p>
+      </div>
+    </div>
+  );
 
   return (
     <div className="relative w-full h-[600px] md:h-[800px] rounded-2xl overflow-hidden shadow-2xl border border-white/60 bg-lingua-warm/20 flex flex-col md:flex-row">
@@ -27,13 +38,13 @@ export function WorldMap() {
           Locations
         </h2>
         <nav className="flex-1 overflow-y-auto space-y-2">
-          {INITIAL_LOCATIONS.map((location) => {
+          {LOCATIONS.map((location) => {
             const isSelected = selectedLocation === location.id;
             const isHovered = hoveredLocation === location.id;
             return (
               <Link
                 key={location.id}
-                href={`/${location.id}`}
+                href={`/world/${location.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   setSelectedLocation(location.id);
@@ -56,60 +67,59 @@ export function WorldMap() {
             );
           })}
         </nav>
-        {selectedLocation && (
+        {activeLocation && (
           <div className="mt-4 p-3 bg-white/80 rounded-xl border border-white/60">
             <h3 className="font-bold text-lingua-deep mb-2">
-              {INITIAL_LOCATIONS.find((l) => l.id === selectedLocation)?.name ||
-                selectedLocation}
+              {activeLocation.name}
             </h3>
             <p className="text-sm text-lingua-deep/80">
-              {INITIAL_LOCATIONS.find((l) => l.id === selectedLocation)?.description ||
-                ""}
+              {activeLocation.description}
             </p>
           </div>
         )}
       </div>
       <div className="flex-1 relative">
-        <Canvas
-          shadows
-          camera={{ position: [0, 6, 12], fov: 45 }}
-          gl={{ powerPreference: "high-performance", antialias: true, alpha: true }}
-        >
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[10, 20, 10]} intensity={0.8} castShadow />
-          <OrbitControls
-            enableZoom={true}
-            enablePan={false}
-            autoRotate={false}
-            minDistance={5}
-            maxDistance={25}
-          />
-          <Suspense fallback={null}>
-            <WorldContent
-              locations={INITIAL_LOCATIONS}
-              onSelect={(id) => {
-                setSelectedLocation(id);
-              }}
-              onHoverEnter={(id) => setHoveredLocation(id)}
-              onHoverLeave={() => setHoveredLocation(null)}
+        <SceneErrorBoundary fallback={mapFallback}>
+          <Canvas
+            shadows
+            camera={{ position: [0, 6, 12], fov: 45 }}
+            gl={{ powerPreference: "high-performance", antialias: true, alpha: true }}
+          >
+            <ambientLight intensity={0.5} />
+            <directionalLight position={[10, 20, 10]} intensity={0.8} castShadow />
+            <OrbitControls
+              enableZoom={true}
+              enablePan={false}
+              autoRotate={false}
+              minDistance={5}
+              maxDistance={25}
             />
-          </Suspense>
-        </Canvas>
-        {selectedLocation && (
+            <Suspense fallback={null}>
+              <WorldContent
+                locations={LOCATIONS}
+                reducedMotion={reducedMotion}
+                onSelect={(id) => {
+                  setSelectedLocation(id);
+                }}
+                onHoverEnter={(id) => setHoveredLocation(id)}
+                onHoverLeave={() => setHoveredLocation(null)}
+              />
+            </Suspense>
+          </Canvas>
+        </SceneErrorBoundary>
+        {activeLocation && (
           <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md border border-white/60 shadow-lg p-4 rounded-2xl max-w-xs animate-fade-in">
             <h3 className="font-bold text-lingua-deep mb-2">
-              {INITIAL_LOCATIONS.find((l) => l.id === selectedLocation)?.name ||
-                selectedLocation}
+              {activeLocation.name}
             </h3>
             <p className="text-sm text-lingua-deep/80 mb-3">
-              {INITIAL_LOCATIONS.find((l) => l.id === selectedLocation)?.description ||
-                ""}
+              {activeLocation.description}
             </p>
             <Link
-              href={`/${selectedLocation}`}
-              className="w-full interaction-button text-center"
+              href={`/world/${activeLocation.id}`}
+              className="inline-block w-full px-4 py-2.5 bg-lingua-earth text-white rounded-xl font-medium text-center hover:bg-lingua-terracotta transition-colors focus:outline-none focus:ring-2 focus:ring-lingua-accent focus:ring-offset-2"
             >
-              Enter {INITIAL_LOCATIONS.find((l) => l.id === selectedLocation)?.name || "Location"}
+              Enter {activeLocation.name}
             </Link>
           </div>
         )}
@@ -120,6 +130,7 @@ export function WorldMap() {
 
 interface WorldContentProps {
   locations: Location[];
+  reducedMotion: boolean;
   onSelect: (id: string | null) => void;
   onHoverEnter: (id: string) => void;
   onHoverLeave: () => void;
@@ -127,6 +138,7 @@ interface WorldContentProps {
 
 function WorldContent({
   locations,
+  reducedMotion,
   onSelect,
   onHoverEnter,
   onHoverLeave,
@@ -134,6 +146,7 @@ function WorldContent({
   const groupRef = useRef<THREE.Group>(null!);
 
   useFrame(() => {
+    if (reducedMotion || !groupRef.current) return;
     groupRef.current.rotation.y += 0.002;
   });
 

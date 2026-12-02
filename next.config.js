@@ -7,4 +7,4 @@ const nextConfig = {
   transpilePackages: ["@react-three/drei", "@react-three/fiber", "three"],
 };
 
-export default nextConfig;
+module.exports = nextConfig;

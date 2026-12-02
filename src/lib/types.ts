@@ -5,7 +5,13 @@ export interface Language {
   name: string;
   nativeName: string;
   rtl: boolean;
-  writingSystem: "alphabetic" | "syllabary" | "abugida" | "abjad" | "logographic";
+  writingSystem:
+    | "alphabetic"
+    | "syllabary"
+    | "abugida"
+    | "abjad"
+    | "logographic"
+    | "featural";
 }
 
 export interface Location {
@@ -66,4 +72,98 @@ export interface AppState {
   setExplanationLanguage: (code: LanguageCode) => void;
   setCurrentLocation: (id: string | null) => void;
   setWorldView: (isWorldView: boolean) => void;
+}
+
+export type LocalizedText = Record<LanguageCode, string>;
+
+export interface LocalizedEntry {
+  text: string;
+  transliteration?: string;
+  pronunciation?: string;
+  audioUrl?: string;
+}
+
+export type CharacterAnimationState = "idle" | "wave" | "talk" | "nod";
+
+export interface CharacterConfig {
+  id: string;
+  name: string;
+  role: string;
+  position: [number, number, number];
+  accentColor: string;
+  outfitColor: string;
+  skinColor: string;
+  initialNodeId: string;
+}
+
+export type PropShape =
+  | "cup"
+  | "croissant"
+  | "table"
+  | "board"
+  | "machine"
+  | "armchair"
+  | "bookshelf"
+  | "teapot"
+  | "desk"
+  | "globe"
+  | "stall"
+  | "basket"
+  | "lamp"
+  | "book";
+
+export interface InteractivePropConfig {
+  id: string;
+  name: LocalizedText;
+  shape: PropShape;
+  position: [number, number, number];
+  color: string;
+  vocabularyId: string;
+  knowledgeTopicId?: string;
+}
+
+export interface SceneTheme {
+  floorColor: string;
+  wallColor: string;
+  ambientColor: string;
+  skyColor: string;
+  accentColor: string;
+}
+
+export interface LocationSceneConfig {
+  locationId: string;
+  theme: SceneTheme;
+  character: CharacterConfig;
+  props: InteractivePropConfig[];
+}
+
+export interface MultilingualVocabItem {
+  id: string;
+  partOfSpeech: string;
+  entries: Record<LanguageCode, LocalizedEntry>;
+  exampleSentences?: Record<LanguageCode, string>;
+  grammarTopicId?: string;
+}
+
+export interface ScriptedDialogueOption {
+  id: string;
+  text: LocalizedText;
+  nextNodeId: string | null;
+}
+
+export interface ScriptedDialogueNode {
+  id: string;
+  characterId: string;
+  animation: CharacterAnimationState;
+  lines: Record<LanguageCode, LocalizedEntry>;
+  grammarNote?: LocalizedText;
+  options: ScriptedDialogueOption[];
+}
+
+export interface MultilingualKnowledgeTopic {
+  id: string;
+  category: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  relatedTopicIds: string[];
 }

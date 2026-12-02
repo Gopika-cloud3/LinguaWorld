@@ -1,6 +1,6 @@
 "use client";
 
-import { INITIAL_LANGUAGES } from "@/providers/app-provider";
+import { LANGUAGES } from "@/data/languages";
 import type { Language } from "@/lib/types";
 
 interface LanguageChipProps {
@@ -40,7 +40,7 @@ export function LanguageSelector({
         {label}
       </label>
       <div className="flex flex-wrap gap-2">
-        {INITIAL_LANGUAGES.map((lang) => (
+        {LANGUAGES.map((lang) => (
           <LanguageChip
             key={lang.code}
             lang={lang}
