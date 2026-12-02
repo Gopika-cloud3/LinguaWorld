@@ -43,6 +43,13 @@ export const LOCATIONS: Location[] = [
     position: { x: -4, y: 0, z: 7 },
     tags: ["food", "dining", "etiquette"],
   },
+  {
+    id: "airport",
+    name: "Airport",
+    description: "An international terminal for travel phrases, boarding, and directions.",
+    position: { x: 4, y: 0, z: 7 },
+    tags: ["travel", "transport", "directions"],
+  },
 ];
 
 export function getLocationById(id: string): Location | undefined {

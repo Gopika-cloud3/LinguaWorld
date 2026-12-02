@@ -112,7 +112,9 @@ export type PropShape =
   | "lamp"
   | "book"
   | "plate"
-  | "candle";
+  | "candle"
+  | "suitcase"
+  | "ticket";
 
 export interface InteractivePropConfig {
   id: string;

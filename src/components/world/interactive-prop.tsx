@@ -158,6 +158,32 @@ function PropGeometry({ shape, color }: { shape: PropShape; color: string }) {
           </mesh>
         </group>
       );
+    case "suitcase":
+      return (
+        <group>
+          <mesh castShadow>
+            <boxGeometry args={[0.42, 0.52, 0.22]} />
+            <meshStandardMaterial color={color} roughness={0.65} />
+          </mesh>
+          <mesh position={[0, 0.3, 0]}>
+            <boxGeometry args={[0.18, 0.08, 0.06]} />
+            <meshStandardMaterial color="#3E3A39" roughness={0.5} />
+          </mesh>
+        </group>
+      );
+    case "ticket":
+      return (
+        <group>
+          <mesh rotation={[-0.1, 0.2, 0]} castShadow>
+            <boxGeometry args={[0.34, 0.03, 0.16]} />
+            <meshStandardMaterial color={color} roughness={0.5} />
+          </mesh>
+          <mesh position={[0.08, 0.02, 0]} rotation={[-0.1, 0.2, 0]}>
+            <boxGeometry args={[0.08, 0.01, 0.12]} />
+            <meshStandardMaterial color="#2B6CB0" roughness={0.5} />
+          </mesh>
+        </group>
+      );
     case "book":
     default:
       return (
