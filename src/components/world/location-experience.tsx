@@ -10,6 +10,12 @@ import { resolveLocalizedEntry, resolveLocalizedText } from "@/lib/localization"
 import { LocationScene } from "./location-scene";
 import { DialoguePanel } from "../learning/dialogue-panel";
 import { PropInspector } from "../learning/prop-inspector";
+import { ReadingPanel } from "../learning/reading-panel";
+import { WritingPanel } from "../learning/writing-panel";
+import { GrammarPanel } from "../learning/grammar-panel";
+import { ContentSearch } from "../learning/content-search";
+
+type LearningMode = "dialogue" | "object" | "reading" | "writing" | "grammar";
 
 interface DialogueTurn {
   speaker: "character" | "user";
@@ -38,6 +44,7 @@ export function LocationExperience({
   const activeExplanation = explanationLanguage ?? "en";
 
   const [selectedPropId, setSelectedPropId] = useState<string | null>(null);
+  const [activeMode, setActiveMode] = useState<LearningMode>("dialogue");
   const [currentNodeId, setCurrentNodeId] = useState<string>(
     scene.character.initialNodeId
   );
@@ -80,11 +87,21 @@ export function LocationExperience({
     setCurrentNodeId(scene.character.initialNodeId);
   };
 
+  const handleSelectProp = (propId: string) => {
+    setSelectedPropId(propId);
+    setActiveMode("object");
+  };
+
+  const handleSelectCharacter = () => {
+    setSelectedPropId(null);
+    setActiveMode("dialogue");
+  };
+
   return (
     <main className="min-h-screen bg-lingua-cream text-lingua-deep p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
         {/* Top Bar */}
-        <header className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        <header className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
           <div className="flex items-center gap-4">
             <Link
               href="/world"
@@ -136,6 +153,14 @@ export function LocationExperience({
           </div>
         </header>
 
+        {/* Global Content Search */}
+        <div className="mb-6">
+          <ContentSearch
+            currentLocationId={location.id}
+            onSelectLocalProp={handleSelectProp}
+          />
+        </div>
+
         {/* Main 3D Scene + Learning Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 space-y-4">
@@ -144,8 +169,8 @@ export function LocationExperience({
               selectedPropId={selectedPropId}
               characterSelected={!selectedPropId}
               animationState={currentNode?.animation ?? "idle"}
-              onSelectProp={(id) => setSelectedPropId(id)}
-              onSelectCharacter={() => setSelectedPropId(null)}
+              onSelectProp={handleSelectProp}
+              onSelectCharacter={handleSelectCharacter}
             />
 
             {/* Accessible Quick-Select Bar for Keyboard / Mobile */}
@@ -155,9 +180,9 @@ export function LocationExperience({
               </span>
               <button
                 type="button"
-                onClick={() => setSelectedPropId(null)}
+                onClick={handleSelectCharacter}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                  !selectedPropId
+                  !selectedPropId && activeMode === "dialogue"
                     ? "bg-lingua-earth text-white"
                     : "bg-white text-lingua-deep hover:bg-lingua-warm/60"
                 }`}
@@ -171,7 +196,7 @@ export function LocationExperience({
                   <button
                     key={prop.id}
                     type="button"
-                    onClick={() => setSelectedPropId(prop.id)}
+                    onClick={() => handleSelectProp(prop.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
                       isSelected
                         ? "bg-lingua-earth text-white"
@@ -185,14 +210,69 @@ export function LocationExperience({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            {selectedProp ? (
+          <div className="lg:col-span-5 space-y-3">
+            {/* Learning Mode Tabs */}
+            <div
+              role="tablist"
+              aria-label="Learning modes"
+              className="flex flex-wrap gap-1.5 bg-white/80 p-1.5 rounded-2xl border border-white/60"
+            >
+              {(
+                [
+                  { id: "dialogue", label: "Dialogue" },
+                  { id: "object", label: "Objects" },
+                  { id: "reading", label: "Reading" },
+                  { id: "writing", label: "Writing" },
+                  { id: "grammar", label: "Grammar" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={activeMode === tab.id}
+                  type="button"
+                  onClick={() => {
+                    if (tab.id === "object" && !selectedPropId && scene.props[0]) {
+                      setSelectedPropId(scene.props[0].id);
+                    }
+                    setActiveMode(tab.id);
+                  }}
+                  className={`flex-1 min-w-[70px] px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                    activeMode === tab.id
+                      ? "bg-lingua-earth text-white"
+                      : "text-lingua-deep hover:bg-lingua-warm/50"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {activeMode === "object" && selectedProp ? (
               <PropInspector
                 key={selectedProp.id}
                 prop={selectedProp}
                 learningLanguage={activeLearning}
                 explanationLanguage={activeExplanation}
-                onTalkToCharacter={() => setSelectedPropId(null)}
+                onTalkToCharacter={handleSelectCharacter}
+              />
+            ) : activeMode === "reading" ? (
+              <ReadingPanel
+                locationId={location.id}
+                propsInScene={scene.props}
+                learningLanguage={activeLearning}
+                explanationLanguage={activeExplanation}
+              />
+            ) : activeMode === "writing" ? (
+              <WritingPanel
+                propsInScene={scene.props}
+                learningLanguage={activeLearning}
+                explanationLanguage={activeExplanation}
+              />
+            ) : activeMode === "grammar" ? (
+              <GrammarPanel
+                learningLanguage={activeLearning}
+                explanationLanguage={activeExplanation}
               />
             ) : (
               <DialoguePanel

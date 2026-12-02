@@ -36,6 +36,13 @@ export const LOCATIONS: Location[] = [
     position: { x: 8, y: 0, z: 3 },
     tags: ["reading", "knowledge"],
   },
+  {
+    id: "restaurant",
+    name: "Restaurant",
+    description: "A cozy restaurant for dining etiquette and regional cuisine.",
+    position: { x: -4, y: 0, z: 7 },
+    tags: ["food", "dining", "etiquette"],
+  },
 ];
 
 export function getLocationById(id: string): Location | undefined {

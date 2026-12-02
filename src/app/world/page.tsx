@@ -3,6 +3,7 @@
 import { useApp } from "@/providers/app-provider";
 import { WorldMap } from "@/components/world/world-map";
 import { LanguageSelector } from "@/components/language/language-selector";
+import { ContentSearch } from "@/components/learning/content-search";
 import Link from "next/link";
 
 export default function WorldPage() {
@@ -43,6 +44,10 @@ export default function WorldPage() {
           value={explanationLanguage ?? "en"}
           onChange={setExplanationLanguage}
         />
+
+        <div className="mb-6">
+          <ContentSearch />
+        </div>
 
         <section className="mb-8">
           <h2 className="text-3xl font-display font-bold text-lingua-deep mb-6">

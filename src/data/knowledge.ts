@@ -148,6 +148,27 @@ export const KNOWLEDGE_TOPICS: Record<string, MultilingualKnowledgeTopic> = {
     },
     relatedTopicIds: ["world-geography"],
   },
+  "dining-etiquette": {
+    id: "dining-etiquette",
+    category: "Culture & Etiquette",
+    title: {
+      en: "Dining Etiquette & Sharing Meals",
+      fr: "L'art de la table et le partage",
+      es: "Etiqueta en la mesa y el compartir",
+      ta: "உணவு நாகரிகமும் பகிர்ந்து உண்ணுதலும்",
+      hi: "भोजन शिष्टाचार और साथ खाना",
+      ja: "食事のマナーと食卓の文化",
+    },
+    description: {
+      en: "Table manners—from polite greetings to thanking the host or server—express gratitude and respect across culinary traditions.",
+      fr: "Les manières à table, des salutations polies aux remerciements, expriment le respect dans toutes les traditions.",
+      es: "Los modales en la mesa, desde saludar con cortesía hasta agradecer al anfitrión, expresan respeto.",
+      ta: "விருந்தினரையோ பரிமாறுபவரையோ நன்றி கூறி மரியாதையுடன் உணவருந்துவது அனைத்து உணவுப் பண்பாடுகளிலும் சிறப்பானது.",
+      hi: "मेज़ पर विनम्र अभिवादन से लेकर धन्यवाद कहने तक, भोजन का शिष्टाचार हर संस्कृति में सम्मान और आभार दर्शाता है।",
+      ja: "丁寧な挨拶から「いただきます」「ごちそうさま」の感謝まで、食卓のマナーは食文化への敬意を表します。",
+    },
+    relatedTopicIds: ["coffee-culture", "food-traditions"],
+  },
 };
 
 export function getKnowledgeTopicById(

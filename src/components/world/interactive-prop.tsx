@@ -132,6 +132,32 @@ function PropGeometry({ shape, color }: { shape: PropShape; color: string }) {
           </mesh>
         </group>
       );
+    case "plate":
+      return (
+        <group>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.24, 0.2, 0.04, 24]} />
+            <meshStandardMaterial color={color} roughness={0.25} />
+          </mesh>
+          <mesh position={[0, 0.03, 0]}>
+            <cylinderGeometry args={[0.15, 0.14, 0.02, 24]} />
+            <meshStandardMaterial color="#E6CCB2" roughness={0.35} />
+          </mesh>
+        </group>
+      );
+    case "candle":
+      return (
+        <group>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.07, 0.08, 0.24, 16]} />
+            <meshStandardMaterial color={color} roughness={0.6} />
+          </mesh>
+          <mesh position={[0, 0.17, 0]}>
+            <sphereGeometry args={[0.035, 12, 12]} />
+            <meshStandardMaterial color="#F59E0B" emissive="#F59E0B" emissiveIntensity={0.8} />
+          </mesh>
+        </group>
+      );
     case "book":
     default:
       return (

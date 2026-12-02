@@ -554,6 +554,136 @@ export const DIALOGUE_NODES: Record<string, ScriptedDialogueNode> = {
       },
     ],
   },
+
+  // === RESTAURANT (Camille, Server) ===
+  "restaurant-start": {
+    id: "restaurant-start",
+    characterId: "camille",
+    animation: "wave",
+    lines: {
+      en: { text: "Good evening and welcome! Have you had a chance to look at today's menu?" },
+      fr: { text: "Bonsoir et bienvenue ! Avez-vous eu le temps de regarder la carte du jour ?" },
+      es: { text: "¡Buenas noches y bienvenido! ¿Ha tenido oportunidad de ver el menú de hoy?" },
+      ta: {
+        text: "மாலை வணக்கம், நல்வரவு! இன்றைய உணவுப் பட்டியலைப் பார்த்தீர்களா?",
+        transliteration: "Mālai vaṇakkam, nalvaravu! Iṉṟaiya uṇavup paṭṭiyalaip pārttīrkaḷā?",
+      },
+      hi: {
+        text: "शुभ संध्या, आपका स्वागत है! क्या आपने आज का मेनू देखा?",
+        transliteration: "Śubh sandhyā, āpkā svāgat hai! Kyā āpne āj kā menū dekhā?",
+      },
+      ja: {
+        text: "こんばんは、いらっしゃいませ！本日のメニューはご覧になりましたか？",
+        transliteration: "Konbanwa, irasshaimase! Honjitsu no menyū wa goran ni narimashita ka?",
+      },
+    },
+    grammarNote: {
+      en: "Evening dining greetings often pair a time-of-day greeting with a polite question.",
+      fr: "Au restaurant le soir, on associe « Bonsoir » à une question courtoise.",
+      es: "En el restaurante por la noche se combina « Buenas noches » con una pregunta cortés.",
+      ta: "மாலை நேர உணவக வரவேற்பில் 'மாலை வணக்கம்' என்பதோடு மரியாதைக் கேள்வி சேர்க்கப்படுகிறது.",
+      hi: "शाम के भोजन पर 'शुभ संध्या' के साथ विनम्र प्रश्न पूछने की परंपरा है।",
+      ja: "夜のレストランでは「こんばんは」「いらっしゃいませ」に続けて丁寧に尋ねます。",
+    },
+    options: [
+      {
+        id: "opt-rest-recommend",
+        nextNodeId: "restaurant-order",
+        text: {
+          en: "What dish do you recommend today?",
+          fr: "Quel plat recommandez-vous aujourd'hui ?",
+          es: "¿Qué plato recomienda hoy?",
+          ta: "இன்று எந்த உணவைப் பரிந்துரைக்கிறீர்கள்?",
+          hi: "आज आप कौन-सा व्यंजन सुझाते हैं?",
+          ja: "今日のおすすめの料理は何ですか？",
+        },
+      },
+      {
+        id: "opt-rest-bill",
+        nextNodeId: "restaurant-bill",
+        text: {
+          en: "May we have the bill, please?",
+          fr: "L'addition, s'il vous plaît.",
+          es: "La cuenta, por favor.",
+          ta: "தயவுசெய்து கட்டணச் சீட்டு கொடுங்கள்.",
+          hi: "कृपया बिल दे दीजिए।",
+          ja: "お会計をお願いします。",
+        },
+      },
+    ],
+  },
+  "restaurant-order": {
+    id: "restaurant-order",
+    characterId: "camille",
+    animation: "talk",
+    lines: {
+      en: { text: "Our chef's seasonal vegetable soup is wonderful tonight! Click the dinner plate or candle to explore dining words." },
+      fr: { text: "La soupe de légumes de saison du chef est délicieuse ce soir ! Cliquez sur l'assiette ou la bougie pour explorer le vocabulaire." },
+      es: { text: "¡La sopa de verduras de temporada del chef está deliciosa esta noche! Haga clic en el plato o la vela para explorar palabras." },
+      ta: {
+        text: "இன்றிரவு எங்கள் சமையல்காரரின் பருவகால காய்கறி சூப் மிகவும் சுவையாக உள்ளது! தட்டு அல்லது மெழுகுவர்த்தியைத் தொட்டுப் பாருங்கள்.",
+        transliteration: "Iṉṟiravu kāykaṟi cūp mikavum cuvaiyāka uḷḷatu!",
+      },
+      hi: {
+        text: "आज रात हमारे शेफ़ का मौसमी सब्ज़ी सूप बहुत स्वादिष्ट है! शब्द सीखने के लिए थाली या मोमबत्ती पर क्लिक करें।",
+        transliteration: "Āj rāt hamāre śef kā mausamī sabzī sūp bahut svādiṣṭ hai!",
+      },
+      ja: {
+        text: "今夜はシェフ特製の季節の野菜スープがおすすめです！お皿やキャンドルをクリックして単語を見てみましょう。",
+        transliteration: "Kon'ya wa shefu tokusei no kisetsu no yasai sūpu ga osusume desu!",
+      },
+    },
+    options: [
+      {
+        id: "opt-rest-thanks",
+        nextNodeId: "restaurant-bill",
+        text: {
+          en: "That sounds delicious—we'll order that!",
+          fr: "Ça a l'air délicieux, nous allons prendre ça !",
+          es: "¡Suena delicioso, pediremos eso!",
+          ta: "மிகவும் நன்றாக உள்ளது—அதையே ஆர்டர் செய்கிறோம்!",
+          hi: "यह स्वादिष्ट लगता है—हम यही ऑर्डर करेंगे!",
+          ja: "おいしそうですね！それにします。",
+        },
+      },
+    ],
+  },
+  "restaurant-bill": {
+    id: "restaurant-bill",
+    characterId: "camille",
+    animation: "nod",
+    lines: {
+      en: { text: "Right away! Thank you for dining with us tonight." },
+      fr: { text: "Tout de suite ! Merci d'avoir dîné avec nous ce soir." },
+      es: { text: "¡Enseguida! Gracias por cenar con nosotros esta noche." },
+      ta: {
+        text: "இதோ உடனே! இன்று எங்களுடன் உணவருந்தியதற்கு மிக்க நன்றி.",
+        transliteration: "Itō uṭaṉē! Uṇavaruntiyataṟku mikka naṉṟi.",
+      },
+      hi: {
+        text: "अभी लाती हूँ! आज हमारे साथ भोजन करने के लिए धन्यवाद।",
+        transliteration: "Abhī lātī hū̃! Bhojan karne ke lie dhanyavād.",
+      },
+      ja: {
+        text: "かしこまりました！今夜はご来店いただきありがとうございました。",
+        transliteration: "Kashikomarimashita! Goraiten itadaki arigatō gozaimashita.",
+      },
+    },
+    options: [
+      {
+        id: "opt-rest-restart",
+        nextNodeId: "restaurant-start",
+        text: {
+          en: "Start conversation again",
+          fr: "Recommencer la conversation",
+          es: "Reiniciar la conversación",
+          ta: "உரையாடலை மீண்டும் தொடங்கு",
+          hi: "बातचीत फिर से शुरू करें",
+          ja: "会話を最初からやり直す",
+        },
+      },
+    ],
+  },
 };
 
 export function getDialogueNode(id: string): ScriptedDialogueNode | undefined {

@@ -243,6 +243,47 @@ export const VOCABULARY: Record<string, MultilingualVocabItem> = {
       ja: "どの本も、もうひとつの世界への窓を開いてくれます。",
     },
   },
+  plate: {
+    id: "plate",
+    partOfSpeech: "noun",
+    grammarTopicId: "polite-requests",
+    entries: {
+      en: { text: "Dinner plate", pronunciation: "/ˈdɪnər pleɪt/" },
+      fr: { text: "Une assiette", pronunciation: "/yn asjɛt/" },
+      es: { text: "Un plato", pronunciation: "/um ˈplato/" },
+      ta: { text: "உணவுத் தட்டு", transliteration: "uṇavut taṭṭu" },
+      hi: { text: "भोजन की थाली", transliteration: "bhojan kī thālī" },
+      ja: { text: "お皿", transliteration: "osara" },
+    },
+    exampleSentences: {
+      en: "The server places a warm plate on the table.",
+      fr: "Le serveur pose une assiette chaude sur la table.",
+      es: "El camarero coloca un plato caliente en la mesa.",
+      ta: "பரிமாறுபவர் மேசையில் சூடான உணவுத் தட்டை வைக்கிறார்.",
+      hi: "वेटर मेज़ पर गरम भोजन की थाली रखते हैं।",
+      ja: "店員がテーブルの上に温かいお皿を置きます。",
+    },
+  },
+  candle: {
+    id: "candle",
+    partOfSpeech: "noun",
+    entries: {
+      en: { text: "Candle", pronunciation: "/ˈkændəl/" },
+      fr: { text: "Une bougie", pronunciation: "/yn buʒi/" },
+      es: { text: "Una vela", pronunciation: "/ˈuna ˈbela/" },
+      ta: { text: "மெழுகுவர்த்தி", transliteration: "meḻukuvartti" },
+      hi: { text: "मोमबत्ती", transliteration: "mombattī" },
+      ja: { text: "キャンドル", transliteration: "kyandoru" },
+    },
+    exampleSentences: {
+      en: "A small candle gives the restaurant a warm glow.",
+      fr: "Une petite bougie donne au restaurant une lumière chaleureuse.",
+      es: "Una pequeña vela da al restaurante una luz cálida.",
+      ta: "சிறிய மெழுகுவர்த்தி உணவகத்திற்கு இனிமையான ஒளியைத் தருகிறது.",
+      hi: "एक छोटी मोमबत्ती रेस्तराँ को गर्मजोशी भरी रोशनी देती है।",
+      ja: "小さなキャンドルがレストランに温かな光を添えます。",
+    },
+  },
 };
 
 export function getVocabularyById(id: string): MultilingualVocabItem | undefined {
